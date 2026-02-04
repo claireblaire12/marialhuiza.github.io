@@ -4,160 +4,542 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maria Lhuiza A. Jatico | Customer Service Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      margin: 0;
-      background: #f4f6f8;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
       color: #333;
-      line-height: 1.6;
+      line-height: 1.7;
     }
-    header {
-      background: #1f3c88;
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
       color: #fff;
-      padding: 40px 20px;
+      padding: 80px 20px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
     }
-    header h1 {
-      margin: 0;
-      font-size: 2.2em;
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
     }
-    header p {
-      margin-top: 10px;
-      font-size: 1.1em;
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
     }
+
+    .profile-image {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      margin-bottom: 25px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 2.8em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+      animation: fadeInUp 0.8s ease-out 0.1s both;
+    }
+
+    .hero .tagline {
+      font-size: 1.3em;
+      font-weight: 300;
+      color: #a8dadc;
+      margin-bottom: 15px;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero .location {
+      font-size: 1em;
+      opacity: 0.9;
+      animation: fadeInUp 0.8s ease-out 0.3s both;
+    }
+
+    .hero .location a {
+      color: #ffd166;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .hero .location a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* Main Container */
     .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 20px;
+      max-width: 1100px;
+      margin: -40px auto 40px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
     }
+
+    /* Section Cards */
     section {
       background: #fff;
-      margin-bottom: 20px;
-      padding: 25px;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom: 25px;
+      padding: 35px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
+
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
     h2 {
-      color: #1f3c88;
-      margin-top: 0;
+      color: #1a1a2e;
+      font-size: 1.6em;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid #667eea;
+      display: inline-block;
     }
-    ul {
-      padding-left: 20px;
+
+    /* About Section */
+    .about-text {
+      font-size: 1.1em;
+      color: #555;
+      line-height: 1.9;
     }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      list-style: none;
+    }
+
+    .skill-item {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 18px 22px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      color: #333;
+      transition: all 0.3s ease;
+      border-left: 4px solid #667eea;
+    }
+
+    .skill-item:hover {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      transform: scale(1.02);
+    }
+
+    .skill-icon {
+      font-size: 1.4em;
+    }
+
+    /* Experience Section */
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+      border-radius: 3px;
+    }
+
     .job {
-      margin-bottom: 15px;
+      position: relative;
+      margin-bottom: 35px;
+      padding-left: 25px;
     }
+
+    .job::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      background: #667eea;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px #667eea;
+    }
+
+    .job:last-child {
+      margin-bottom: 0;
+    }
+
     .job h3 {
+      color: #1a1a2e;
+      font-size: 1.2em;
+      font-weight: 600;
       margin-bottom: 5px;
     }
+
+    .job .company {
+      color: #667eea;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .job .date {
+      color: #888;
+      font-size: 0.9em;
+      margin-bottom: 12px;
+      display: inline-block;
+      background: #f0f0f0;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .job ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .job li {
+      padding: 6px 0 6px 25px;
+      position: relative;
+      color: #555;
+    }
+
+    .job li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #28a745;
+      font-weight: bold;
+    }
+
+    /* Education Section */
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .education-item {
+      background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #e9ecef;
+      transition: all 0.3s ease;
+    }
+
+    .education-item:hover {
+      border-color: #667eea;
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
+    }
+
+    .education-item h4 {
+      color: #1a1a2e;
+      font-size: 1.1em;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .education-item .school {
+      color: #667eea;
+      font-weight: 500;
+    }
+
+    .education-item .years {
+      color: #888;
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .contact-item {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 200px;
+      justify-content: center;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .contact-icon {
+      font-size: 1.5em;
+    }
+
+    /* Call to Action */
+    .cta-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      text-align: center;
+      color: #fff;
+    }
+
+    .cta-section h2 {
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .cta-text {
+      font-size: 1.2em;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Footer */
     footer {
       text-align: center;
-      padding: 15px;
+      padding: 30px 20px;
+      color: rgba(255, 255, 255, 0.8);
       font-size: 0.9em;
-      color: #666;
     }
-    a {
-      color: #1f3c88;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 60px 20px;
+      }
+
+      .hero h1 {
+        font-size: 2em;
+      }
+
+      .profile-image {
+        width: 140px;
+        height: 140px;
+      }
+
+      section {
+        padding: 25px 20px;
+      }
+
+      .timeline {
+        padding-left: 20px;
+      }
+
+      .job {
+        padding-left: 15px;
+      }
+
+      .job::before {
+        left: -24px;
+        width: 10px;
+        height: 10px;
+      }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>Maria Lhuiza A. Jatico</h1>
-  <p>Customer Service & Loss Mitigation Professional</p>
-  <p>Tanza, Cavite | <a href="mailto:jaticomarialhuiza@gmail.com" style="color:#fff;">jaticomarialhuiza@gmail.com</a></p>
+<header class="hero">
+  <div class="hero-content">
+    <img src="assets/profile.png" alt="Maria Lhuiza A. Jatico" class="profile-image">
+    <h1>Maria Lhuiza A. Jatico</h1>
+    <p class="tagline">Customer Service & Loss Mitigation Professional</p>
+    <p class="location">
+      Tanza, Cavite |
+      <a href="mailto:jaticomarialhuiza@gmail.com">jaticomarialhuiza@gmail.com</a>
+    </p>
+  </div>
 </header>
 
 <div class="container">
 
   <section>
     <h2>About Me</h2>
-    <p>
-      I am a motivated and dedicated customer service professional with extensive experience in
-      financial services, telecommunications, and customer support. I thrive in fast‑paced
-      environments and take pride in delivering excellent service, resolving complex issues,
-      and building strong customer relationships.
+    <p class="about-text">
+      A motivated and dedicated customer service professional with over 9 years of experience in
+      financial services, telecommunications, and customer support. Known for thriving in fast-paced
+      environments, delivering exceptional service, resolving complex issues efficiently, and
+      building strong, lasting customer relationships. Committed to exceeding expectations and
+      contributing to team success.
     </p>
   </section>
 
   <section>
-    <h2>Skills & Competencies</h2>
-    <ul>
-      <li>Customer service excellence</li>
-      <li>Loss mitigation & collections</li>
-      <li>Strong communication and problem‑solving skills</li>
-      <li>Multitasking & time management</li>
-      <li>Proficiency in office technologies</li>
-      <li>Adaptability and teamwork</li>
+    <h2>Core Competencies</h2>
+    <ul class="skills-grid">
+      <li class="skill-item">
+        <span class="skill-icon">🎯</span>
+        Customer Service Excellence
+      </li>
+      <li class="skill-item">
+        <span class="skill-icon">💼</span>
+        Loss Mitigation & Collections
+      </li>
+      <li class="skill-item">
+        <span class="skill-icon">💬</span>
+        Communication & Problem-Solving
+      </li>
+      <li class="skill-item">
+        <span class="skill-icon">⚡</span>
+        Multitasking & Time Management
+      </li>
+      <li class="skill-item">
+        <span class="skill-icon">💻</span>
+        Office Technology Proficiency
+      </li>
+      <li class="skill-item">
+        <span class="skill-icon">🤝</span>
+        Adaptability & Teamwork
+      </li>
     </ul>
   </section>
 
   <section>
     <h2>Professional Experience</h2>
+    <div class="timeline">
 
-    <div class="job">
-      <h3>Customer Service Representative – Wells Fargo</h3>
-      <p><em>November 2024 – September 2025</em></p>
-      <ul>
-        <li>Assisted customers with inquiries, account resolutions, and financial transactions</li>
-        <li>Delivered high‑quality service to ensure customer satisfaction and retention</li>
-      </ul>
-    </div>
+      <div class="job">
+        <h3>Customer Service Representative</h3>
+        <p class="company">Wells Fargo</p>
+        <span class="date">November 2024 – September 2025</span>
+        <ul>
+          <li>Assisted customers with inquiries, account resolutions, and financial transactions</li>
+          <li>Delivered high-quality service ensuring customer satisfaction and retention</li>
+          <li>Maintained compliance with banking regulations and company policies</li>
+        </ul>
+      </div>
 
-    <div class="job">
-      <h3>Loss Mitigation Specialist – JPMorgan Chase & Co.</h3>
-      <p><em>March 2020 – September 2024</em></p>
-      <ul>
-        <li>Managed customer accounts and facilitated payment solutions</li>
-        <li>Handled collections and provided financial assistance</li>
-        <li>Resolved escalated concerns with professionalism and empathy</li>
-      </ul>
-    </div>
+      <div class="job">
+        <h3>Loss Mitigation Specialist</h3>
+        <p class="company">JPMorgan Chase & Co.</p>
+        <span class="date">March 2020 – September 2024</span>
+        <ul>
+          <li>Managed customer accounts and facilitated effective payment solutions</li>
+          <li>Handled collections while providing compassionate financial assistance</li>
+          <li>Resolved escalated concerns with professionalism and empathy</li>
+          <li>Contributed to team goals and performance metrics consistently</li>
+        </ul>
+      </div>
 
-    <div class="job">
-      <h3>Customer Service Representative II – TELUS International Philippines</h3>
-      <p><em>March 2017 – March 2020</em></p>
-      <ul>
-        <li>Provided mobile troubleshooting and account support</li>
-        <li>Upsold premium plans and device upgrades</li>
-        <li>Cross‑sold home internet services to drive revenue growth</li>
-      </ul>
-    </div>
+      <div class="job">
+        <h3>Customer Service Representative II</h3>
+        <p class="company">TELUS International Philippines</p>
+        <span class="date">March 2017 – March 2020</span>
+        <ul>
+          <li>Provided expert mobile troubleshooting and comprehensive account support</li>
+          <li>Successfully upsold premium plans and device upgrades</li>
+          <li>Cross-sold home internet services driving significant revenue growth</li>
+        </ul>
+      </div>
 
-    <div class="job">
-      <h3>Customer Service Representative I – Teleperformance (Boost Mobile)</h3>
-      <p><em>September 2015 – January 2017</em></p>
-      <ul>
-        <li>Supported customers with account management and service issues</li>
-        <li>Ensured timely resolution to enhance customer experience</li>
-      </ul>
+      <div class="job">
+        <h3>Customer Service Representative I</h3>
+        <p class="company">Teleperformance (Boost Mobile)</p>
+        <span class="date">September 2015 – January 2017</span>
+        <ul>
+          <li>Supported customers with account management and service-related issues</li>
+          <li>Ensured timely resolution to enhance overall customer experience</li>
+        </ul>
+      </div>
+
     </div>
   </section>
 
   <section>
     <h2>Education</h2>
-    <ul>
-      <li><strong>Bachelor of Science in Psychology</strong> – University of Makati (2014–2016)</li>
-      <li><strong>Diploma in Office Technology</strong> – University of Makati (2012–2014)</li>
-    </ul>
+    <div class="education-grid">
+      <div class="education-item">
+        <h4>Bachelor of Science in Psychology</h4>
+        <p class="school">University of Makati</p>
+        <p class="years">2014 – 2016</p>
+      </div>
+      <div class="education-item">
+        <h4>Diploma in Office Technology</h4>
+        <p class="school">University of Makati</p>
+        <p class="years">2012 – 2014</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Let's Connect</h2>
+    <p class="cta-text">
+      I'm always open to discussing new opportunities and how I can contribute to your team's success.
+    </p>
   </section>
 
   <section>
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:jaticomarialhuiza@gmail.com">jaticomarialhuiza@gmail.com</a></p>
-    <p>Phone: 0962‑424‑7895</p>
+    <h2>Contact Information</h2>
+    <div class="contact-grid">
+      <a href="mailto:jaticomarialhuiza@gmail.com" class="contact-item">
+        <span class="contact-icon">✉️</span>
+        jaticomarialhuiza@gmail.com
+      </a>
+      <a href="tel:09624247895" class="contact-item">
+        <span class="contact-icon">📱</span>
+        0962-424-7895
+      </a>
+    </div>
   </section>
 
 </div>
 
 <footer>
-  <p>© 2026 Maria Lhuiza A. Jatico</p>
+  <p>© 2026 Maria Lhuiza A. Jatico. Ready to bring dedication and excellence to your team.</p>
 </footer>
 
 </body>
